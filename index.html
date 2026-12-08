@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Interactive basic and premium poll UI built with HTML, CSS and JavaScript.">
+<title>Poll UI Upgrade</title><link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<main class="page">
+  <header class="hero"><h1>POLL UI UPGRADE</h1><p>HTML | CSS | JS</p></header>
+
+  <section class="poll-grid">
+    <article class="poll-column">
+      <h2>BASIC POLL UI</h2>
+      <div class="poll-card basic-card" id="basic-poll">
+        <div class="poll-head">
+          <div class="poll-icon basic-icon" aria-hidden="true"><span>▮▮▮</span></div>
+          <div class="head-copy"><h3>What should we build next?</h3><p><strong class="vote-count">129</strong> votes <span>•</span> Results are live</p></div>
+        </div>
+        <div class="options basic-options">
+          <button class="basic-option selected" data-option="0">
+            <span class="radio"></span><span class="option-name">Dashboard UI</span><strong class="percent">42%</strong>
+            <span class="bar"><i style="width:42%"></i></span>
+          </button>
+          <button class="basic-option" data-option="1">
+            <span class="radio"></span><span class="option-name">Pricing Page</span><strong class="percent">28%</strong>
+            <span class="bar"><i style="width:28%"></i></span>
+          </button>
+          <button class="basic-option" data-option="2">
+            <span class="radio"></span><span class="option-name">Login Form</span><strong class="percent">19%</strong>
+            <span class="bar"><i style="width:19%"></i></span>
+          </button>
+          <button class="basic-option" data-option="3">
+            <span class="radio"></span><span class="option-name">Profile Card</span><strong class="percent">12%</strong>
+            <span class="bar"><i style="width:12%"></i></span>
+          </button>
+        </div>
+        <footer class="poll-meta"><span><b class="eye"></b> Public Poll</span><span><b class="clock"></b> 2 days left</span></footer>
+      </div>
+    </article>
+
+    <article class="poll-column">
+      <h2>PREMIUM POLL UI</h2>
+      <div class="poll-card premium-card" id="premium-poll">
+        <div class="poll-head">
+          <div class="poll-icon premium-icon" aria-hidden="true"><span>▮▮▮</span></div>
+          <div class="head-copy"><p class="live-label">LIVE POLL</p><h3>What should we design next?</h3><p><strong class="vote-count">127</strong> votes <span>•</span> <span class="result-hint">Vote to see results</span></p></div>
+        </div>
+        <div class="options premium-options">
+          <button class="premium-option green" data-option="0"><span class="premium-radio"></span><span class="option-name">Landing Page</span><strong class="percent"></strong><i class="result-fill"></i></button>
+          <button class="premium-option blue" data-option="1"><span class="premium-radio"></span><span class="option-name">Mobile App UI</span><strong class="percent"></strong><i class="result-fill"></i></button>
+          <button class="premium-option orange" data-option="2"><span class="premium-radio"></span><span class="option-name">Dashboard</span><strong class="percent"></strong><i class="result-fill"></i></button>
+          <button class="premium-option red" data-option="3"><span class="premium-radio"></span><span class="option-name">Illustrations</span><strong class="percent"></strong><i class="result-fill"></i></button>
+        </div>
+        <footer class="poll-meta"><span><b class="eye"></b> Open Voting</span><span><b class="clock"></b> 2 days remaining</span></footer>
+      </div>
+    </article>
+  </section>
+
+  <section class="code-panels" aria-label="HTML CSS and JavaScript code preview">
+    <article class="code-panel"><header><span class="dots"><i></i><i></i><i></i></span><b>HTML</b></header><pre><code>&lt;div class="poll-head premium-head"&gt;
+  &lt;h2&gt;What should we design next?&lt;/h2&gt;
+  &lt;p class="premium-meta"&gt;127 votes
+    • Vote to see results&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class="premium-options"&gt;
+  &lt;button class="premium-option green"&gt;
+    &lt;span class="premium-radio"&gt;&lt;/span&gt;
+    &lt;span class="premium-name"&gt;Landing Page&lt;/span&gt;
+    &lt;span class="premium-percent"&gt;48%&lt;/span&gt;
+  &lt;/button&gt;
+  &lt;button class="premium-option blue"&gt;&lt;/button&gt;
+  &lt;button class="premium-option orange"&gt;&lt;/button&gt;
+  &lt;button class="premium-option red"&gt;&lt;/button&gt;
+&lt;/div&gt;</code></pre></article>
+    <article class="code-panel"><header><span class="dots"><i></i><i></i><i></i></span><b>CSS</b></header><pre><code>.premium-option {
+  transition: border-color .25s ease,
+    transform .2s ease, box-shadow .25s ease;
+}
+.premium-option.selected .premium-radio {
+  background: #1677ff;
+  border-color: #1677ff;
+}
+.premium-option.green { border-color: #63d77a; }
+.premium-option.green::before {
+  background: linear-gradient(90deg,
+    #dffffe5, #b8f3c4);
+}
+.premium-option:hover {
+  transform: translateY(-1px);
+}</code></pre></article>
+    <article class="code-panel wide"><header><span class="dots"><i></i><i></i><i></i></span><b>JAVASCRIPT</b></header><pre><code>const poll = {
+  options: ["Landing Page", "Mobile App UI", "Dashboard", "Illustrations"],
+  votes: [60, 29, 23, 15]
+};
+function vote(index) {
+  if (selected !== null) poll.votes[selected]--;
+  poll.votes[index]++;
+  selected = index;
+  renderPoll();
+}</code></pre></article>
+  </section>
+  <footer>FOLLOW FOR MORE UI INSPIRATION</footer>
+</main>
+<script src="js/app.js"></script>
+</body></html>
